@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@source "../../node_modules/fumadocs-ui/dist/**/*.js";
+
+/*
+ * ---------------------------------------------------------------------------
+ * Token layer — transcribed from aegis-dashboard/src/app/globals.css so the
+ * marketing site shares the product's exact identity. Raw palette values live
+ * only in these two blocks; everything else references the semantic tokens.
+ * The whole UI swaps between dark (default) and light by flipping
+ * html[data-theme]. Directional up/down keep their meaning in both themes.
+ * ---------------------------------------------------------------------------
+ */
+:root,
+:root[data-theme="dark"] {
+  /* raw palette */
+  --gold: #c49a4c;
+  --gold-bright: #e3bd71;
+  --green: #43c88a;
+  --red: #e76161;
+  --amber: #e5a94f;
+  --blue: #6b9fff;
+
+  /* surfaces */
+  --bg: #07080a;
+  --bg-glow: rgb(196 154 76 / 7%);
+  --surface: #0b0d10;
+  --surface-2: #101318;
+  --surface-3: #0d1014;
+  --sidebar-bg: #090b0e;
+  --sidebar-grad: linear-gradient(180deg, rgb(255 255 255 / 2%), transparent 10rem);
+  --topbar-bg: rgb(9 11 14 / 88%);
+  --panel-grad: linear-gradient(145deg, rgb(255 255 255 / 1.7%), transparent 40%);
+  --hover: rgb(255 255 255 / 3%);
+  --row-hover: rgb(255 255 255 / 1.7%);
+
+  /* borders */
+  --border: #252a32;
+  --border-strong: #373d47;
+  --border-soft: #1b1f25;
+
+  /* text */
+  --text: #e5e7e9;
+  --text-strong: #f0f0ef;
+  --text-muted: #9299a3;
+  --text-dim: #646b75;
+  --text-faint: #4f555d;
+
+  /* accent (brand gold) */
+  --accent: #c49a4c;
+  --accent-bright: #e3bd71;
+  --accent-contrast: #0a0b0d;
+  --accent-soft: rgb(196 154 76 / 9%);
+  --accent-border: rgb(196 154 76 / 24%);
+  --accent-grad: linear-gradient(180deg, #e2bd76, #b98e43);
+
+  /* directional (PnL) */
+  --up: #43c88a;
+  --down: #e76161;
+  --up-soft: rgb(67 200 138 / 12%);
+  --down-soft: rgb(231 97 97 / 10%);
+
+  /* chart */
+  --chart-bg: #0b0d10;
+  --chart-grid: #15191e;
+  --chart-text: #777f89;
+
+  /* misc */
+  --radius: 12px;
+  --shadow: 0 18px 48px rgb(0 0 0 / 24%);
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --gold: #a9791f;
+  --gold-bright: #c08f2f;
+  --green: #1c9d63;
+  --red: #d24339;
+  --amber: #c98a1f;
+  --blue: #3f6fd6;
+
+  --bg: #eef0f3;
+  --bg-glow: rgb(169 121 31 / 7%);
+  --surface: #ffffff;
+  --surface-2: #f3f4f7;
+  --surface-3: #f0f1f4;
+  --sidebar-bg: #ffffff;
+  --sidebar-grad: linear-gradient(180deg, rgb(0 0 0 / 1.5%), transparent 10rem);
+  --topbar-bg: rgb(255 255 255 / 90%);
+  --panel-grad: linear-gradient(145deg, rgb(0 0 0 / 1.4%), transparent 40%);
+  --hover: rgb(0 0 0 / 3.5%);
+  --row-hover: rgb(0 0 0 / 2.5%);
+
+  --border: #e1e3e9;
+  --border-strong: #cbd0d8;
+  --border-soft: #eceef1;
+
+  --text: #1b1e24;
+  --text-strong: #0d0f13;
+  --text-muted: #5b626d;
+  --text-dim: #8b929c;
+  --text-faint: #a9afb8;
+
+  --accent: #a9791f;
+  --accent-bright: #8f6416;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgb(169 121 31 / 10%);
+  --accent-border: rgb(169 121 31 / 32%);
+  --accent-grad: linear-gradient(180deg, #c08f2f, #9a6d18);
+
+  --up: #128a52;
+  --down: #cc352b;
+  --up-soft: rgb(18 138 82 / 12%);
+  --down-soft: rgb(204 53 43 / 10%);
+
+  --chart-bg: #ffffff;
+  --chart-grid: #eef0f3;
+  --chart-text: #6a717b;
+
+  --shadow: 0 14px 36px rgb(20 24 30 / 9%);
+
+  color-scheme: light;
+}
+
+/*
+ * Fumadocs theme bridge. The preset defines --color-fd-* tokens; we remap them
+ * onto our semantic tokens so the docs area inherits the gold/dark identity in
+ * both themes automatically (our vars already flip with data-theme). Declared
+ * after the imports so it wins by source order.
+ */
+:root,
+.dark {
+  --color-fd-background: var(--bg);
+  --color-fd-foreground: var(--text);
+  --color-fd-card: var(--surface);
+  --color-fd-card-foreground: var(--text);
+  --color-fd-popover: var(--surface-2);
+  --color-fd-popover-foreground: var(--text);
+  --color-fd-muted: var(--surface-2);
+  --color-fd-muted-foreground: var(--text-muted);
+  --color-fd-border: var(--border);
+  --color-fd-primary: var(--accent);
+  --color-fd-primary-foreground: var(--accent-contrast);
+  --color-fd-secondary: var(--surface-3);
+  --color-fd-secondary-foreground: var(--text);
+  --color-fd-accent: var(--accent-soft);
+  --color-fd-accent-foreground: var(--text-strong);
+  --color-fd-ring: var(--accent);
+}
+
+/* Bridge selected tokens into Tailwind v4 utilities (bg-surface, text-accent…). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-ink: var(--text);
+  --color-ink-strong: var(--text-strong);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-dim: var(--text-dim);
+
+  --font-sans:
+    var(--font-inter), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --radius-base: var(--radius);
+}
+
+/* Make the dark: variant follow our data-theme attribute AND the .dark class. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+/*
+ * ---------------------------------------------------------------------------
+ * Base
+ * ---------------------------------------------------------------------------
+ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--gold-bright);
+  color: #08090b;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Respect users who reduce motion: neutralize reveal + device tilt everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
