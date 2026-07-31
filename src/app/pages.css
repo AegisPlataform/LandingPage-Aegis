@@ -1,0 +1,601 @@
+/*
+ * pages.css — shared component kit for the internal marketing pages
+ * (features, security, integrations, pricing, about, contact, status, legal).
+ * Loaded after home.css in the marketing layout. Pages compose these classes
+ * plus the UI primitives; they never edit CSS files.
+ */
+
+/* anchored sections should clear the sticky header */
+.mkt [id] {
+  scroll-margin-top: 90px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Page hero (top band of an internal page)
+ * ------------------------------------------------------------------------- */
+.page-hero {
+  position: relative;
+  padding-block: clamp(72px, 10vw, 120px) clamp(32px, 5vw, 56px);
+  text-align: center;
+  overflow: hidden;
+}
+
+.page-hero__glow {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 110vw);
+  height: 420px;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, var(--accent-soft), transparent 62%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.page-hero h1 {
+  max-width: 18ch;
+  margin-inline: auto;
+}
+
+.page-hero .lead {
+  max-width: 620px;
+  margin: 18px auto 0;
+}
+
+.page-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Split (two-column text + media), used for feature/security deep dives
+ * ------------------------------------------------------------------------- */
+.split {
+  display: grid;
+  gap: clamp(28px, 5vw, 60px);
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+  .split--reverse .split__media {
+    order: -1;
+  }
+}
+
+.split__media {
+  display: flex;
+  justify-content: center;
+}
+
+.split h2 {
+  margin-bottom: 14px;
+}
+
+.split p {
+  line-height: 1.65;
+}
+
+/* ---------------------------------------------------------------------------
+ * Spec grid (auto-fit cards) — pairs with the FeatureCard component
+ * ------------------------------------------------------------------------- */
+.spec-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+  margin-top: 44px;
+}
+
+.spec-grid--2 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 760px) {
+  .spec-grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* a labelled list of chips (indicators, networks, methods…) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13.5px;
+  font-family: var(--mono);
+}
+
+/* ---------------------------------------------------------------------------
+ * Pricing
+ * ------------------------------------------------------------------------- */
+.pricing-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  margin-top: 48px;
+}
+
+@media (min-width: 820px) {
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.price-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 30px 26px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  background-image: var(--panel-grad);
+}
+
+.price-card--featured {
+  border-color: var(--accent-border);
+  box-shadow: 0 18px 48px rgb(196 154 76 / 12%);
+}
+
+.price-card h3 {
+  font-size: 18px;
+}
+
+.price-card__price {
+  font-family: var(--mono);
+  font-size: clamp(34px, 4vw, 44px);
+  font-weight: 650;
+  color: var(--text-strong);
+  margin: 6px 0;
+}
+
+.price-card__price small {
+  font-size: 15px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.price-features {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.price-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.price-features svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* comparison table */
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 44px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.compare th,
+.compare td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 14.5px;
+}
+
+.compare th {
+  color: var(--text-strong);
+  font-weight: 600;
+  background: var(--surface-2);
+}
+
+.compare td {
+  color: var(--text-muted);
+}
+
+.compare tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * Integrations grid
+ * ------------------------------------------------------------------------- */
+.integration-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+  margin-top: 32px;
+}
+
+@media (min-width: 620px) {
+  .integration-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 940px) {
+  .integration-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.integration-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.integration-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.integration-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.integration-card__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-strong);
+}
+
+.integration-card p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.brand-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * FAQ (native details/summary)
+ * ------------------------------------------------------------------------- */
+.faq {
+  max-width: 780px;
+  margin: 40px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 4px 20px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  padding: 16px 0;
+  font-weight: 550;
+  color: var(--text-strong);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.faq-item[open] summary::after {
+  content: "–";
+}
+
+.faq-item p {
+  padding: 0 0 18px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-size: 14.5px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Timeline (roadmap fallback, status history)
+ * ------------------------------------------------------------------------- */
+.timeline {
+  position: relative;
+  margin-top: 40px;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent-border), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 34px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 4px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.timeline-item h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.timeline-item ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: 14.5px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Status page
+ * ------------------------------------------------------------------------- */
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  padding: 18px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--up-soft);
+  background: var(--up-soft);
+  color: var(--up);
+  font-weight: 600;
+  font-size: 16px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.status-list {
+  max-width: 720px;
+  margin: 36px auto 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 15px;
+}
+
+.status-row:last-child {
+  border-bottom: none;
+}
+
+.status-row__ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--up);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.status-row__ok::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--up);
+}
+
+/* ---------------------------------------------------------------------------
+ * Info grid (about) + contact
+ * ------------------------------------------------------------------------- */
+.info-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  margin-top: 40px;
+}
+
+@media (min-width: 760px) {
+  .info-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.principle {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.principle h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.principle p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.contact-methods {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+  max-width: 720px;
+  margin: 40px auto 0;
+}
+
+@media (min-width: 640px) {
+  .contact-methods {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: center;
+  align-items: center;
+}
+
+.contact-card__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.contact-card a {
+  color: var(--accent);
+  font-weight: 550;
+}
+
+/* ---------------------------------------------------------------------------
+ * Bottom CTA band (reusable on internal pages)
+ * ------------------------------------------------------------------------- */
+.cta-band {
+  text-align: center;
+  border: 1px solid var(--accent-border);
+  border-radius: 22px;
+  padding: clamp(40px, 6vw, 72px) clamp(24px, 4vw, 48px);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--accent-soft), transparent 60%),
+    var(--surface);
+}
+
+.cta-band h2 {
+  max-width: 20ch;
+  margin: 0 auto 12px;
+}
+
+.cta-band p {
+  max-width: 520px;
+  margin: 0 auto 26px;
+}
+
+/* metric row (about / features highlights) */
+.metric-row {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 40px;
+}
+
+@media (min-width: 760px) {
+  .metric-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.metric {
+  text-align: center;
+  padding: 24px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.metric__value {
+  font-family: var(--mono);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 650;
+  color: var(--accent);
+}
+
+.metric__label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}

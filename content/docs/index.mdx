@@ -3,6 +3,42 @@ title: What is Aegis
 description: A non-custodial, wallet-first automation platform for crypto trading across CEXs and DEXs.
 ---
 
-Aegis is a non-custodial trading automation platform. You connect your own wallet,
-link your own exchange API keys, and Aegis executes strategies on your behalf —
-without ever holding your funds.
+Aegis is a non-custodial, wallet-first platform that automates crypto trading across
+centralized exchanges (CEXs) and decentralized exchanges (DEXs). You connect your own
+wallet, link your own exchange API keys, and Aegis runs strategies, backtests, and risk
+controls on your behalf — without ever holding your funds.
+
+There is no email, no password, and no sign-up. You authenticate by signing a message
+with your wallet using Sign-In With Ethereum (SIWE), and you can link several wallets so
+any verified one can recover your account.
+
+## What Aegis is
+
+- An automation and analytics layer that sits on top of exchanges you already control.
+- A quant engine with 5 built-in strategies, 10 indicators, and a real backtesting engine.
+- A deterministic risk engine with per-symbol and portfolio limits and a kill switch.
+
+## What Aegis is NOT
+
+- **Not a broker or an exchange.** Trades execute on your own connected venues.
+- **Never a custodian.** Aegis never holds your funds. A CEX API key is rejected unless
+  withdrawals are disabled (trade-only), and on DEXs you sign every transaction yourself.
+- **Not a signal-selling service.** Automation starts disabled — you opt in.
+
+## How it works
+
+1. [Connect your wallet](/docs/getting-started/connect-wallet) and sign in with SIWE.
+2. [Link an exchange](/docs/getting-started/link-exchange) with a trade-only API key.
+3. [Configure your first strategy](/docs/getting-started/first-strategy) from the quant engine.
+4. [Choose a trading mode](/docs/getting-started/trading-modes) — start in PAPER, then TESTNET.
+
+## Where to next
+
+- [How it works](/docs/introduction/how-it-works) — the full flow end to end.
+- [Non-custodial model](/docs/introduction/non-custodial) — why your keys and funds stay yours.
+- [Strategies](/docs/platform/strategies) — the 5 built-in strategies and indicators.
+- [Backtesting](/docs/platform/backtesting) — test before you deploy.
+- [Risk management](/docs/platform/risk-management) — limits, reservations, and the kill switch.
+- [Security](/docs/security/wallet-auth) — wallet auth, step-up, and key encryption.
+- [Fees](/docs/fees) — what you pay, and what you don't.
+- [FAQ](/docs/faq) — common questions answered.

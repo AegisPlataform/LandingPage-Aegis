@@ -1,0 +1,12 @@
+{
+  "title": "Platform",
+  "pages": [
+    "strategies",
+    "backtesting",
+    "risk-management",
+    "orders-executions",
+    "portfolio",
+    "alerts-telegram",
+    "fiat-onramp"
+  ]
+}

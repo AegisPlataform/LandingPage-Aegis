@@ -1,0 +1,4 @@
+{
+  "title": "Security",
+  "pages": ["wallet-auth", "step-up", "api-key-encryption", "audit"]
+}
