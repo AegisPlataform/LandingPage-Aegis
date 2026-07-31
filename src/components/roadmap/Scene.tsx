@@ -7,13 +7,18 @@ import { PHASES } from "./roadmap-data";
 import { RoadmapPath } from "./RoadmapPath";
 import { PhaseMarker } from "./PhaseMarker";
 
+// Deterministic hash-based scatter (pure — no Math.random), so the particle
+// field is stable across renders.
+const fract = (x: number) => x - Math.floor(x);
+
 function Particles() {
   const positions = useMemo(() => {
-    const arr = new Float32Array(150 * 3);
-    for (let i = 0; i < 150; i++) {
-      arr[i * 3] = (Math.random() - 0.5) * 28;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 16;
-      arr[i * 3 + 2] = (Math.random() - 0.5) * 22;
+    const count = 150;
+    const arr = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      arr[i * 3] = (fract(Math.sin(i * 12.9898) * 43758.5453) - 0.5) * 28;
+      arr[i * 3 + 1] = (fract(Math.sin(i * 78.233) * 12543.4321) - 0.5) * 16;
+      arr[i * 3 + 2] = (fract(Math.sin(i * 37.719) * 26421.1234) - 0.5) * 22;
     }
     return arr;
   }, []);
