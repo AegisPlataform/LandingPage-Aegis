@@ -1,17 +1,26 @@
+import { softwareApplicationJsonLd } from "@/lib/jsonld";
+import { Hero } from "@/components/home/Hero";
+import { NonCustodial } from "@/components/home/NonCustodial";
+import { FeatureGrid } from "@/components/home/FeatureGrid";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { MobileSection } from "@/components/home/MobileSection";
+import { ExchangeStrip } from "@/components/home/ExchangeStrip";
+import { FinalCTA } from "@/components/home/FinalCTA";
+
 export default function HomePage() {
   return (
-    <section className="section">
-      <div className="container-wide" style={{ textAlign: "center" }}>
-        <span className="eyebrow">Crypto Automation Platform</span>
-        <h1 style={{ marginTop: 20 }}>Automate. Protect. Maximize.</h1>
-        <p className="lead" style={{ marginTop: 20, marginInline: "auto", maxWidth: 640 }}>
-          The complete platform for traders who want intelligent automation, total control and
-          bank-grade security across CEXs and DEXs.
-        </p>
-        <p className="placeholder-note" style={{ marginInline: "auto", maxWidth: 360 }}>
-          Home layout in progress.
-        </p>
-      </div>
-    </section>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationJsonLd) }}
+      />
+      <Hero />
+      <NonCustodial />
+      <FeatureGrid />
+      <HowItWorks />
+      <MobileSection />
+      <ExchangeStrip />
+      <FinalCTA />
+    </>
   );
 }

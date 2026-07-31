@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Fires once when the element scrolls into view. Used to drive `.reveal`
- * animations. Unobserves after the first hit so it never re-runs.
+ * Fires once when the element enters the viewport. Elements already on screen
+ * at mount reveal immediately (so above-the-fold content never stays hidden);
+ * the rest reveal as they scroll in. Fires only once, then stops observing.
  */
-export function useInView<T extends HTMLElement = HTMLDivElement>(
-  options?: IntersectionObserverInit,
-) {
+export function useInView<T extends HTMLElement = HTMLDivElement>() {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
 
@@ -21,21 +20,29 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(
       return;
     }
 
+    // Already visible at mount → reveal now, no observer needed.
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.top < vh * 0.92 && rect.bottom > 0) {
+      setInView(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setInView(true);
-            observer.unobserve(entry.target);
+            observer.disconnect();
           }
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px", ...options },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [inView, options]);
+  }, [inView]);
 
   return { ref, inView };
 }
