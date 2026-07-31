@@ -45,7 +45,7 @@ export default function RoadmapPage() {
               foundation that already shipped.
             </p>
             <GoldButton href={APP_URL} size="lg">
-              Connect Wallet
+              Visit the Platform
             </GoldButton>
           </div>
         </div>

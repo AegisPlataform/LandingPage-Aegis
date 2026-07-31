@@ -29,6 +29,7 @@ export default function IntegrationsPage() {
       <section className="section">
         <div className="container">
           <SectionHeading
+            align="center"
             eyebrow="Exchanges"
             title="Centralized exchanges (CEX)"
             description="API keys are envelope-encrypted with AWS KMS, and any key with withdrawals enabled is rejected — trade-only access, always."
@@ -94,6 +95,7 @@ export default function IntegrationsPage() {
       <section className="section section--surface">
         <div className="container">
           <SectionHeading
+            align="center"
             eyebrow="DEX aggregation"
             title="On-chain routing"
             description="On decentralized venues you sign every transaction yourself — Aegis never signs and never holds funds."
@@ -132,6 +134,7 @@ export default function IntegrationsPage() {
       <section className="section">
         <div className="container">
           <SectionHeading
+            align="center"
             eyebrow="Fiat on-ramp"
             title="Move cash to crypto"
             description="The only Aegis fee lives here: a flat 0.50% on the on-ramp. Trading itself carries no Aegis markup."
@@ -161,6 +164,7 @@ export default function IntegrationsPage() {
       <section className="section section--surface">
         <div className="container">
           <SectionHeading
+            align="center"
             eyebrow="Wallets"
             title="Sign in with your wallet"
             description="Aegis is wallet-first: Sign-In With Ethereum (SIWE), CAIP-10 multi-wallet linking and passkeys — no email, no password, no sign-up."

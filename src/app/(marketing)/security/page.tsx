@@ -166,7 +166,7 @@ export default function SecurityPage() {
             <h2>Connect a wallet and stay in control</h2>
             <p>No password, no custody. Sign in with your wallet and keep your keys where they belong.</p>
             <GoldButton href={APP_URL} size="lg">
-              Connect Wallet
+              Visit the Platform
             </GoldButton>
           </div>
         </div>

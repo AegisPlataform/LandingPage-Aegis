@@ -106,7 +106,7 @@ export default function ContactPage() {
               Connect a wallet and try Aegis in paper mode — no email, no sign-up.
             </p>
             <GoldButton href={APP_URL} size="lg">
-              Connect Wallet
+              Visit the Platform
             </GoldButton>
           </div>
         </div>

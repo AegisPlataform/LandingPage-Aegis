@@ -4,7 +4,6 @@ import { NonCustodial } from "@/components/home/NonCustodial";
 import { FeatureGrid } from "@/components/home/FeatureGrid";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { MobileSection } from "@/components/home/MobileSection";
-import { ExchangeStrip } from "@/components/home/ExchangeStrip";
 import { FinalCTA } from "@/components/home/FinalCTA";
 
 export default function HomePage() {
@@ -19,7 +18,6 @@ export default function HomePage() {
       <FeatureGrid />
       <HowItWorks />
       <MobileSection />
-      <ExchangeStrip />
       <FinalCTA />
     </>
   );

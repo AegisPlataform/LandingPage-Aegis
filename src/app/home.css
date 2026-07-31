@@ -9,7 +9,7 @@
  * ------------------------------------------------------------------------- */
 .hero {
   position: relative;
-  padding-top: clamp(56px, 9vw, 104px);
+  padding-top: clamp(16px, 3vw, 36px);
   padding-bottom: clamp(48px, 7vw, 80px);
   overflow: hidden;
 }
@@ -78,9 +78,68 @@
   flex-shrink: 0;
 }
 
+.hero-exchanges {
+  margin-top: 34px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-exchanges__label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+}
+
+.hero-exchanges__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 780px;
+}
+
+.ex-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  background-image: var(--panel-grad);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ex-chip:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.ex-chip svg {
+  flex-shrink: 0;
+}
+
+.ex-chip__name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ex-chip--more {
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
 .hero__device {
   width: 100%;
-  margin-top: clamp(40px, 6vw, 72px);
+  margin-top: clamp(84px, 9vw, 132px);
 }
 
 /* ---------------------------------------------------------------------------

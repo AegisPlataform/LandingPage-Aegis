@@ -1,5 +1,5 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
-import { LogoMark } from "@/components/ui/LogoMark";
+import { AegisLogo } from "@/components/ui/AegisLogo";
 
 /** Shared options for the Fumadocs DocsLayout (nav title + top links). */
 export function baseOptions(): BaseLayoutProps {
@@ -7,7 +7,7 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: (
         <>
-          <LogoMark size={22} />
+          <AegisLogo size={24} />
           <span style={{ fontWeight: 650, letterSpacing: "0.2em", fontSize: 15 }}>AEGIS</span>
         </>
       ),

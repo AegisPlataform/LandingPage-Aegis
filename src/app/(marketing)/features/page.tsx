@@ -40,7 +40,7 @@ export default function FeaturesPage() {
           </p>
           <div className="page-hero__cta">
             <GoldButton href={APP_URL} size="lg">
-              Connect Wallet
+              Visit the Platform
             </GoldButton>
             <GoldButton href="/security" variant="outline" size="lg">
               How we stay non-custodial
@@ -380,7 +380,7 @@ export default function FeaturesPage() {
               paper mode. No email, no password, no custody of your funds.
             </p>
             <GoldButton href={APP_URL} size="lg">
-              Connect Wallet
+              Visit the Platform
             </GoldButton>
           </div>
         </div>

@@ -145,7 +145,7 @@ export default function AboutPage() {
             <h2>Control and automation, together</h2>
             <p>Connect your wallet and start in paper mode — no funds at risk.</p>
             <GoldButton href={APP_URL} size="lg">
-              Connect Wallet
+              Visit the Platform
             </GoldButton>
           </div>
         </div>

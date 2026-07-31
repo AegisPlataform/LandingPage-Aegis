@@ -41,7 +41,7 @@ function Particles() {
 
 export function Scene() {
   return (
-    <Canvas camera={{ position: [0, 2.6, 13], fov: 42 }} dpr={[1, 1.6]} gl={{ antialias: true }}>
+    <Canvas camera={{ position: [0, 2.8, 15.5], fov: 42 }} dpr={[1, 1.6]} gl={{ antialias: true }}>
       <color attach="background" args={["#07080a"]} />
       <fog attach="fog" args={["#07080a", 11, 30]} />
 
@@ -59,11 +59,11 @@ export function Scene() {
 
       <OrbitControls
         makeDefault
-        target={[0, 0.6, -1.3]}
+        target={[0, 1, -1.3]}
         enableZoom={false}
         enablePan={false}
         autoRotate
-        autoRotateSpeed={0.5}
+        autoRotateSpeed={0.45}
         minPolarAngle={Math.PI / 2.6}
         maxPolarAngle={Math.PI / 1.85}
       />

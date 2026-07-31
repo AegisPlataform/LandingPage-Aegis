@@ -32,6 +32,7 @@ const withMDX = createMDX();
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  devIndicators: false,
   transpilePackages: ["three"],
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

@@ -1,4 +1,4 @@
-import { LogoMark } from "@/components/ui/LogoMark";
+import { AegisLogo } from "@/components/ui/AegisLogo";
 import { HeroChart } from "./HeroChart";
 
 const NAV = [
@@ -39,7 +39,7 @@ function DesktopMock() {
         <div className="mock-dash">
           <aside className="mock-sidebar">
             <div className="mock-brand">
-              <LogoMark size={16} />
+              <AegisLogo size={18} />
               AEGIS
             </div>
             {NAV.map((item, i) => (

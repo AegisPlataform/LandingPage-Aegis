@@ -50,7 +50,7 @@ export function FinalCTA() {
             </div>
             <div className="final-cta__actions">
               <GoldButton href={APP_URL} size="lg">
-                Connect Wallet
+                Visit the Platform
               </GoldButton>
               <span className="final-cta__note">Start now. No sign-up required.</span>
             </div>

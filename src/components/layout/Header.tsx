@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { NAV_LINKS, APP_URL } from "@/lib/site";
-import { LogoMark } from "@/components/ui/LogoMark";
+import { AegisLogo } from "@/components/ui/AegisLogo";
 import { GoldButton } from "@/components/ui/GoldButton";
 import { ThemeToggle } from "./ThemeToggle";
 import { MobileMenu } from "./MobileMenu";
@@ -10,7 +10,7 @@ export function Header() {
     <header className="site-header">
       <div className="container-wide site-header__inner">
         <Link href="/" aria-label="Aegis home">
-          <LogoMark size={26} withWordmark />
+          <AegisLogo size={30} withWordmark />
         </Link>
 
         <nav className="nav-desktop" aria-label="Primary">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { FOOTER_COLUMNS, SOCIAL_LINKS } from "@/lib/site";
-import { LogoMark } from "@/components/ui/LogoMark";
+import { AegisLogo } from "@/components/ui/AegisLogo";
 
 const SOCIAL_ICONS: Record<string, ReactNode> = {
   x: (
@@ -39,7 +39,7 @@ export function Footer() {
         <div className="footer-grid">
           <div className="footer-brand footer-col">
             <Link href="/" aria-label="Aegis home">
-              <LogoMark size={28} withWordmark />
+              <AegisLogo size={32} withWordmark />
             </Link>
             <p>{`Automate. Protect. Maximize. Non-custodial crypto trading automation across CEXs and DEXs.`}</p>
             <div className="social-row">

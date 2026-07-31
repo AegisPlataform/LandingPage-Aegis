@@ -234,28 +234,19 @@
  * Integrations grid
  * ------------------------------------------------------------------------- */
 .integration-grid {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 16px;
-  grid-template-columns: 1fr;
   margin-top: 32px;
-}
-
-@media (min-width: 620px) {
-  .integration-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 940px) {
-  .integration-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
 .integration-card {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1 1 300px;
+  max-width: 360px;
   padding: 22px;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -361,7 +352,8 @@
  * ------------------------------------------------------------------------- */
 .timeline {
   position: relative;
-  margin-top: 40px;
+  margin: 40px auto 0;
+  max-width: 640px;
   padding-left: 28px;
 }
 

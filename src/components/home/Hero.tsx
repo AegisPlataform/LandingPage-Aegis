@@ -5,6 +5,7 @@ import { MacBookFrame } from "@/components/device/MacBookFrame";
 import { DashboardMock } from "@/components/device/DashboardMock";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { APP_URL } from "@/lib/site";
+import { VENUES } from "./exchange-logos";
 
 const TRUST = ["No subscriptions", "Wallet-first", "Non-custodial", "Multi-CEX & DEX"];
 
@@ -23,12 +24,13 @@ export function Hero() {
         </p>
         <div className="hero__cta">
           <GoldButton href={APP_URL} size="lg">
-            Connect Wallet
+            Visit the Platform
           </GoldButton>
           <GoldButton href="#platform" variant="outline" size="lg">
-            View Platform
+            Preview the dashboard
           </GoldButton>
         </div>
+
         <ul className="trust-badges">
           {TRUST.map((t) => (
             <li key={t} className="trust-badge">
@@ -37,6 +39,19 @@ export function Hero() {
             </li>
           ))}
         </ul>
+
+        <div className="hero-exchanges">
+          <span className="hero-exchanges__label">Works with the venues and wallets you already use</span>
+          <div className="hero-exchanges__row">
+            {VENUES.map((v) => (
+              <span key={v.name} className="ex-chip">
+                {v.mark}
+                <span className="ex-chip__name">{v.name}</span>
+              </span>
+            ))}
+            <span className="ex-chip ex-chip--more">+ More</span>
+          </div>
+        </div>
       </div>
 
       <div className="hero__device container-wide" id="platform">

@@ -209,7 +209,7 @@ export default function PricingPage() {
               when you choose to buy through the on-ramp.
             </p>
             <GoldButton href={APP_URL} size="lg">
-              Connect Wallet
+              Visit the Platform
             </GoldButton>
           </div>
         </div>
