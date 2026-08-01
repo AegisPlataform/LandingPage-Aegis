@@ -18,6 +18,8 @@ export function baseOptions(): BaseLayoutProps {
       { text: "Features", url: "/features" },
       { text: "Security", url: "/security" },
       { text: "Pricing", url: "/pricing" },
+      { text: "Docs", url: "/docs" },
+      { text: "Blog", url: "/blog" },
     ],
   };
 }

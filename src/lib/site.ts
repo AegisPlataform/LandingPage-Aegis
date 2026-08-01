@@ -4,11 +4,13 @@
  */
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://aegis.trade"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aegis-trader.com"
 ).replace(/\/$/, "");
 
+// No dedicated app domain yet — fall back to the site so "Launch App" isn't a
+// dead link. Set NEXT_PUBLIC_APP_URL once the dashboard has its own domain.
 export const APP_URL = (
-  process.env.NEXT_PUBLIC_APP_URL ?? "https://app.aegis.trade"
+  process.env.NEXT_PUBLIC_APP_URL ?? "https://www.aegis-trader.com"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "Aegis";
@@ -16,7 +18,7 @@ export const SITE_TAGLINE = "Automate. Protect. Maximize.";
 export const SITE_DESCRIPTION =
   "Aegis is a non-custodial, wallet-first automation platform for crypto trading across CEXs and DEXs — intelligent strategies, deterministic risk controls and bank-grade security.";
 
-export const CONTACT_EMAIL = "hello@aegis.trade";
+export const CONTACT_EMAIL = "hello@aegis-trader.com";
 
 export type NavLink = { label: string; href: string };
 
@@ -27,6 +29,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Pricing", href: "/pricing" },
   { label: "Roadmap", href: "/roadmap" },
   { label: "Docs", href: "/docs" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export type FooterColumn = { title: string; links: NavLink[] };
