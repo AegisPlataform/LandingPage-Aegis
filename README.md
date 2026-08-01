@@ -39,12 +39,30 @@ bun run dev          # http://localhost:3000
 
 ## Environment variables
 
-Both are optional and have sensible fallbacks:
+The public ones are optional with fallbacks; the blog token is a server-only secret.
 
 | Variable | Purpose | Fallback |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL (metadata, sitemap, JSON-LD) | `https://aegis.trade` |
 | `NEXT_PUBLIC_APP_URL` | "Launch App" / "Connect Wallet" target | `https://app.aegis.trade` |
+| `BLOG_PUBLISH_TOKEN` | Bearer secret for `POST /api/blog/publish` (must equal the Aegis Marketing backend's `BLOG_TOKEN`). If unset, the route returns `503`. | — |
+
+## Blog
+
+`/blog` is a second Fumadocs collection (`content/blog/`, schema in
+`source.config.ts`). Posts are created by the **Aegis Marketing** publisher —
+planned, written, reviewed and **human-approved** — which calls
+`POST /api/blog/publish` (`src/app/api/blog/publish/route.ts`, bearer-authed) to
+write `content/blog/<slug>.mdx`.
+
+The route persists a post through a **sink** (`BLOG_SINK`, or auto-detected):
+
+- **`fs`** (local dev): writes `content/blog/<slug>.mdx`. Fumadocs regenerates its
+  index on file change, so the post appears live at `/blog/<slug>` immediately.
+- **`github`** (Vercel/prod, where the FS is ephemeral/read-only): commits the
+  file via the GitHub Contents API on `BLOG_GIT_BRANCH`, which triggers a
+  redeploy. Set `BLOG_GIT_REPO` (`owner/repo`) and `BLOG_GIT_TOKEN` (a PAT with
+  **Contents: write**). Auto-selected when both are present.
 
 ## Project structure
 
