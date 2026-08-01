@@ -7,10 +7,9 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aegis-trader.com"
 ).replace(/\/$/, "");
 
-// No dedicated app domain yet — fall back to the site so "Launch App" isn't a
-// dead link. Set NEXT_PUBLIC_APP_URL once the dashboard has its own domain.
+// "Launch App" / "Connect Wallet" target — the deployed Aegis app.
 export const APP_URL = (
-  process.env.NEXT_PUBLIC_APP_URL ?? "https://www.aegis-trader.com"
+  process.env.NEXT_PUBLIC_APP_URL ?? "https://dashboard.aegis-trader.com/dashboard"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "Aegis";
