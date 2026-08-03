@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { ADMIN_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -198,7 +198,7 @@ export default function TermsPage() {
           <h2>10. Contact</h2>
           <p>
             Questions about these Terms of Service can be sent to{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+            <a href={`mailto:${ADMIN_EMAIL}`}>{ADMIN_EMAIL}</a>.
           </p>
         </div>
       </section>

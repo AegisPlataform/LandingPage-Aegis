@@ -17,7 +17,18 @@ export const SITE_TAGLINE = "Automate. Protect. Maximize.";
 export const SITE_DESCRIPTION =
   "Aegis is a non-custodial, wallet-first automation platform for crypto trading across CEXs and DEXs — intelligent strategies, deterministic risk controls and bank-grade security.";
 
-export const CONTACT_EMAIL = "hello@aegis-trader.com";
+/**
+ * Role-based contact addresses.
+ * - CONTACT_EMAIL: general inquiries (Contact page, footer).
+ * - SUPPORT_EMAIL: product help / support channel.
+ * - ADMIN_EMAIL: legal & administrative contact (Privacy, Terms).
+ */
+export const CONTACT_EMAIL = "contact@aegis-trader.com";
+export const SUPPORT_EMAIL = "support@aegis-trader.com";
+export const ADMIN_EMAIL = "admin@aegis-trader.com";
+
+/** Legal entity operating Aegis. Company name pending; CNPJ shown in the footer. */
+export const COMPANY_CNPJ = "65.513.832/0001-57";
 
 export type NavLink = { label: string; href: string };
 
@@ -69,13 +80,22 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   },
 ];
 
+/** Official contact channels. */
+export const WHATSAPP_NUMBER = "+1 (361) 209-8552";
+export const WHATSAPP_URL = "https://wa.me/13612098552";
+export const TELEGRAM_HANDLE = "@AegisTraderSupport";
+export const TELEGRAM_URL = "https://t.me/AegisTraderSupport";
+export const INSTAGRAM_HANDLE = "@aegis_trader_";
+export const INSTAGRAM_URL = "https://instagram.com/aegis_trader_";
+export const THREADS_HANDLE = "@aegis_trader_";
+export const THREADS_URL = "https://www.threads.net/@aegis_trader_";
+
 export type SocialLink = { label: string; href: string; icon: string };
 
 /** icon = key resolved in the Footer's inline-SVG map. */
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: "X", href: "https://x.com/aegis", icon: "x" },
-  { label: "Telegram", href: "https://t.me/aegis", icon: "telegram" },
-  { label: "Discord", href: "https://discord.gg/aegis", icon: "discord" },
-  { label: "YouTube", href: "https://youtube.com/@aegis", icon: "youtube" },
-  { label: "GitHub", href: "https://github.com/aegis", icon: "github" },
+  { label: "WhatsApp", href: WHATSAPP_URL, icon: "whatsapp" },
+  { label: "Telegram", href: TELEGRAM_URL, icon: "telegram" },
+  { label: "Instagram", href: INSTAGRAM_URL, icon: "instagram" },
+  { label: "Threads", href: THREADS_URL, icon: "threads" },
 ];
