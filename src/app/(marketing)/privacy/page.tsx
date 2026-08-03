@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { ADMIN_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -203,7 +203,7 @@ export default function PrivacyPage() {
           <p>
             Questions about this Privacy Policy, or requests relating to your
             data, can be sent to{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+            <a href={`mailto:${ADMIN_EMAIL}`}>{ADMIN_EMAIL}</a>.
           </p>
         </div>
       </section>

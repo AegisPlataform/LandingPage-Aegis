@@ -1,12 +1,24 @@
 import type { Metadata } from "next";
 import { GoldButton } from "@/components/ui/GoldButton";
-import { EyeIcon, LinkIcon, LayersIcon, ShieldIcon } from "@/components/ui/icons";
-import { CONTACT_EMAIL, APP_URL } from "@/lib/site";
+import { EyeIcon, LinkIcon, ShieldIcon, BellIcon } from "@/components/ui/icons";
+import {
+  CONTACT_EMAIL,
+  SUPPORT_EMAIL,
+  APP_URL,
+  WHATSAPP_NUMBER,
+  WHATSAPP_URL,
+  TELEGRAM_HANDLE,
+  TELEGRAM_URL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  THREADS_HANDLE,
+  THREADS_URL,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Reach the Aegis team by email, Telegram, Discord, or GitHub. Non-custodial by design — we never DM first or ask for your keys.",
+    "Reach the Aegis team by email, WhatsApp, Telegram, Instagram, or Threads. Non-custodial by design — we never DM first or ask for your keys.",
 };
 
 export default function ContactPage() {
@@ -42,12 +54,35 @@ export default function ContactPage() {
 
             <div className="contact-card">
               <div className="contact-card__icon">
+                <BellIcon />
+              </div>
+              <h3>Support</h3>
+              <p>
+                Already trading? Get help with your account, connections, and
+                orders.
+              </p>
+              <a href={"mailto:" + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
+            </div>
+
+            <div className="contact-card">
+              <div className="contact-card__icon">
+                <LinkIcon />
+              </div>
+              <h3>WhatsApp</h3>
+              <p>Message us directly for quick questions during business hours.</p>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                {WHATSAPP_NUMBER}
+              </a>
+            </div>
+
+            <div className="contact-card">
+              <div className="contact-card__icon">
                 <LinkIcon />
               </div>
               <h3>Telegram</h3>
               <p>Join the community and follow product updates in real time.</p>
-              <a href="https://t.me/aegis" target="_blank" rel="noopener noreferrer">
-                t.me/aegis
+              <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+                {TELEGRAM_HANDLE}
               </a>
             </div>
 
@@ -55,29 +90,21 @@ export default function ContactPage() {
               <div className="contact-card__icon">
                 <LinkIcon />
               </div>
-              <h3>Discord</h3>
-              <p>Chat with other traders and get help from the community.</p>
-              <a
-                href="https://discord.gg/aegis"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                discord.gg/aegis
+              <h3>Instagram</h3>
+              <p>Follow along for announcements, visuals, and behind the scenes.</p>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+                {INSTAGRAM_HANDLE}
               </a>
             </div>
 
             <div className="contact-card">
               <div className="contact-card__icon">
-                <LayersIcon />
+                <LinkIcon />
               </div>
-              <h3>GitHub</h3>
-              <p>Report issues, read the docs, and follow development.</p>
-              <a
-                href="https://github.com/aegis"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                github.com/aegis
+              <h3>Threads</h3>
+              <p>Join the conversation and reach us in the open.</p>
+              <a href={THREADS_URL} target="_blank" rel="noopener noreferrer">
+                {THREADS_HANDLE}
               </a>
             </div>
           </div>
