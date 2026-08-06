@@ -1,0 +1,478 @@
+/*
+ * tokenomics.css — styles for the AEG Tokenomics teaser (home) and the
+ * /tokenomics page. Loaded after pages.css in the marketing layout, so it is
+ * available on both surfaces. Every rule reuses the existing design tokens
+ * (gold --accent, --surface, --border, --panel-grad, --accent-grad, --mono)
+ * and matches the site's card / hover / glow conventions. Scoped under .mkt.
+ */
+
+/* ---------------------------------------------------------------------------
+ * Supply metric cards (also used by the home teaser)
+ * ------------------------------------------------------------------------- */
+.token-metrics {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  margin-top: 44px;
+}
+
+@media (min-width: 560px) {
+  .token-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .token-metrics {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.token-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.token-metric__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.token-metric__title {
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.token-metric__value {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 650;
+  color: var(--accent);
+  line-height: 1.15;
+}
+
+.token-metric__desc {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-top: auto;
+}
+
+.tokenomics-teaser__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Token distribution — animated allocation bars (no pie charts)
+ * ------------------------------------------------------------------------- */
+.alloc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  margin-top: 44px;
+}
+
+.alloc-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alloc-row__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.alloc-row__label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.alloc-row__pct {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--accent);
+}
+
+.alloc-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+
+.alloc-bar__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--accent-grad);
+  box-shadow: 0 0 12px rgb(196 154 76 / 25%);
+  transition: width 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--alloc-delay, 0s);
+}
+
+.alloc-list.is-visible .alloc-bar__fill {
+  width: var(--alloc-target, 0%);
+}
+
+.alloc-row__desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alloc-bar__fill {
+    width: var(--alloc-target, 0%);
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Token utilities — cards built on the feature-card recipe
+ * ------------------------------------------------------------------------- */
+.util-card {
+  height: 100%;
+}
+
+.util-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.util-card__head h3 {
+  margin: 0;
+}
+
+.util-card__points {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------------------
+ * Fee model — vertical timeline + Burn / Treasury explainers
+ * ------------------------------------------------------------------------- */
+.fee-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 48px;
+}
+
+.fee-flow__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.fee-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  background-image: var(--panel-grad);
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.fee-step:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.fee-step__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+
+.fee-step__label {
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--text-strong);
+}
+
+.fee-step--accent {
+  border-color: var(--accent-border);
+  background:
+    radial-gradient(ellipse at 20% 50%, var(--accent-soft), transparent 60%),
+    var(--surface);
+}
+
+.fee-step__arrow {
+  display: inline-flex;
+  color: var(--accent);
+  opacity: 0.75;
+}
+
+.fee-step__arrow svg {
+  transform: rotate(90deg);
+}
+
+.fee-explainers {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  margin-top: 40px;
+}
+
+@media (min-width: 760px) {
+  .fee-explainers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.fee-explainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.fee-explainer h3 {
+  margin: 0;
+}
+
+.fee-explainer .feature-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------------------
+ * Staking tiers — comparison table (extends .compare)
+ * ------------------------------------------------------------------------- */
+.tier-table-wrap {
+  margin-top: 44px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tier-table {
+  margin-top: 0;
+  min-width: 460px;
+}
+
+.tier-table th,
+.tier-table td {
+  vertical-align: top;
+}
+
+.tier-name {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.tier-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.tier-amount {
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.tier-benefits {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tier-row--vip td {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.tier-row--vip .tier-name {
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------------------
+ * Token lifecycle — flow diagram (horizontal desktop / vertical mobile)
+ * ------------------------------------------------------------------------- */
+.lifecycle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 48px;
+}
+
+.lifecycle__item {
+  display: flex;
+}
+
+.lifecycle-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 112px;
+  height: 100%;
+  padding: 18px 12px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  background-image: var(--panel-grad);
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.lifecycle-node:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.lifecycle-node__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+
+.lifecycle-node__label {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text-strong);
+  line-height: 1.3;
+}
+
+.lifecycle-node--accent {
+  border-color: var(--accent-border);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--accent-soft), transparent 65%),
+    var(--surface);
+}
+
+.lifecycle-arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  .lifecycle {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .lifecycle__item {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .lifecycle-node {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .lifecycle-arrow svg {
+    transform: rotate(90deg);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Long-term sustainability + disclaimer
+ * ------------------------------------------------------------------------- */
+.sustain-card {
+  height: 100%;
+}
+
+.token-disclaimer {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 26px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.token-disclaimer__label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+
+.token-disclaimer p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
